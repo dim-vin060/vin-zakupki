@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Вин Закупки · Сравнение цен и доставки</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <svg viewBox="0 0 42 42" width="38" height="38" aria-hidden="true">
+        <rect width="42" height="42" rx="12" fill="#125346"/>
+        <path d="M10 10h22v24l-5-3-6 3-6-3-5 3Z" fill="#d2f3ab"/>
+        <path d="m15 19 4 4 8-8" fill="none" stroke="#125346" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Вин <span>Закупки</span>
+    </div>
+    <a id="jump" href="#result">К итогу ↓</a>
+    <div class="actions">
+      <button id="sample">Пример</button>
+      <button id="fresh">Новый</button>
+      <button id="open">Открыть</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+      <button class="primary" id="save">Сохранить</button>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <div class="title">
+      <label for="title" id="state" class="kicker">Пример · вымышленные цены</label>
+      <input id="title" aria-label="Название закупки" maxlength="64" placeholder="Название закупки" autocomplete="off">
+    </div>
+    <label class="limit">Поставщиков в заказе
+      <select id="limit">
+        <option value="1">Только один</option><option value="2">Не больше двух</option><option value="3">До трёх</option>
+      </select>
+    </label>
+  </div>
+  <div class="page">
+    <div class="left">
+      <section class="card">
+        <div class="intro">
+          <h1>Предложения</h1>
+          <span>Цена за единицу, ₽</span>
+        </div>
+        <div id="matrix"></div>
+        <div class="tail">
+          <button id="add">＋ Добавить позицию</button>
+          <span>Нет цены? Оставьте ячейку пустой.</span>
+        </div>
+      </section>
+      <div id="compare"></div>
+    </div>
+    <aside aria-label="Результат">
+      <div id="result" aria-live="polite" aria-atomic="true"></div>
+      <div class="tools">
+        <button id="export" title="Открывается в Excel">Скачать CSV</button>
+        <button id="print">Печать / PDF</button>
+      </div>
+      <p class="note">Каждую позицию покупаем у одного поставщика. Доставку считаем один раз для каждого поставщика.</p>
+    </aside>
+  </div>
+  <div id="printout"></div>
+  <footer>
+    <span>Вин Закупки · 0.1.0</span>
+    <span>Работает без сети. Сохраните расчёт в JSON, чтобы продолжить позже.</span>
+  </footer>
+</main>
+<script src="optimizer.js"></script>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,9 @@
+Vin-Zakupki.html
+*.csv
+*.pdf
+*.xlsx
+*.json
+!examples/office.json
+*.zip
+.DS_Store
+Thumbs.db
